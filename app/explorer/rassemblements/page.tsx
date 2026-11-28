@@ -9,7 +9,7 @@ export default async function RassemblementsPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-10">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-semibold">Rassemblements youngtimer</h1>
+        <h1 className="text-2xl font-semibold">Rassemblements, rallyes et ventes aux enchères</h1>
         <Link
           href="/explorer/rassemblements/ajouter"
           className="mt-6 inline-block bg-black text-white rounded px-4 py-2 text-sm"
@@ -66,6 +66,11 @@ export default async function RassemblementsPage() {
               {event.event_kind === 'rallye' && (
                 <span className="mr-2 inline-block rounded-sm bg-[#C81E1E] px-1.5 py-0.5 align-middle text-xs font-medium uppercase tracking-wide text-white">
                   Rallye
+                </span>
+              )}
+              {event.event_kind === 'vente_encheres' && (
+                <span className="mr-2 inline-block rounded-sm bg-[#B8860B] px-1.5 py-0.5 align-middle text-xs font-medium uppercase tracking-wide text-white">
+                  Vente aux enchères
                 </span>
               )}
               {event.series_slug && (

@@ -30,6 +30,13 @@ describe("rendez-vous récurrents", () => {
     expect(nthSundayOfMonth(2026, 11, 3)).toBe("2026-12-20");
   });
 
+  it("calcule le dernier dimanche du mois", () => {
+    expect(nthSundayOfMonth(2026, 10, -1)).toBe("2026-11-29");
+    expect(nthSundayOfMonth(2026, 11, -1)).toBe("2026-12-27");
+    expect(nthSundayOfMonth(2027, 0, -1)).toBe("2027-01-31");
+    expect(recurrenceLabel(getSeriesBySlug("toques-du-volant-touques")!)).toBe("Chaque dernier dimanche du mois");
+  });
+
   it("décrit la récurrence en français", () => {
     expect(recurrenceLabel(getSeriesBySlug("vincennes-en-anciennes")!)).toBe("Chaque 1er dimanche du mois");
     expect(recurrenceLabel(getSeriesBySlug("exposition-mensuelle-gouesnou")!)).toBe(

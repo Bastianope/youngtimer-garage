@@ -43,7 +43,7 @@ export async function generateMetadata({
   })
   const description = (
     event.description ??
-    `${event.title} le ${date} à ${event.city} : rassemblement de voitures anciennes et youngtimers.`
+    `${event.title} le ${date} à ${event.city} : ${event.event_kind === 'vente_encheres' ? 'vente aux enchères de voitures de collection' : 'rassemblement de voitures anciennes et youngtimers'}.`
   )
     .replace(/\s+/g, ' ')
     .slice(0, 160)
@@ -129,6 +129,11 @@ export default async function RassemblementDetailPage({
         {event.event_kind === 'rallye' && (
           <span className="mb-2 inline-block rounded-sm bg-[#C81E1E] px-1.5 py-0.5 text-xs font-medium uppercase tracking-wide text-white">
             Rallye
+          </span>
+        )}
+        {event.event_kind === 'vente_encheres' && (
+          <span className="mb-2 inline-block rounded-sm bg-[#B8860B] px-1.5 py-0.5 text-xs font-medium uppercase tracking-wide text-white">
+            Vente aux enchères
           </span>
         )}
         <h1 className="text-2xl font-semibold mb-2">{event.title}</h1>

@@ -13,8 +13,8 @@ export type RecurringSeries = {
   region: string
   latitude: number
   longitude: number
-  // n-ième dimanche du mois (1 = premier dimanche)
-  sundayOfMonth: 1 | 2 | 3 | 4
+  // n-ième dimanche du mois (1 = premier dimanche, -1 = dernier dimanche)
+  sundayOfMonth: 1 | 2 | 3 | 4 | -1
   // mois concernés (1 = janvier) ; absent = tous les mois
   months?: number[]
   source_url?: string
@@ -160,11 +160,50 @@ export const RECURRING_SERIES: RecurringSeries[] = [
     sundayOfMonth: 3,
     source_url: `${RETROCALAGE}E69`,
   },
+  {
+    slug: 'rencontres-9-9-bis-oignies',
+    title: 'Les Rencontres du 9/9 bis',
+    description:
+      "Rassemblement de véhicules anciens et de compétition organisé chaque dernier dimanche du mois par l'association Vintage Automobile, sur le site de l'ancienne fosse minière du 9/9 bis.",
+    venue_name: 'Site du 9/9 bis',
+    city: 'Oignies',
+    department: 'Pas-de-Calais',
+    region: 'Hauts-de-France',
+    latitude: 50.469,
+    longitude: 2.993,
+    sundayOfMonth: -1,
+  },
+  {
+    slug: 'toques-du-volant-touques',
+    title: 'Les Toqués du volant',
+    description:
+      'Rendez-vous des collectionneurs chaque dernier dimanche du mois, le matin, sur la place de la Mairie de Touques, près de Deauville : des voitures anciennes les plus classiques aux plus atypiques.',
+    venue_name: 'Place de la Mairie',
+    city: 'Touques',
+    department: 'Calvados',
+    region: 'Normandie',
+    latitude: 49.3445,
+    longitude: 0.1015,
+    sundayOfMonth: -1,
+  },
+  {
+    slug: 'derouilles-3-provinces-vallet',
+    title: 'Le rendez-vous des Dérouillés des 3 provinces',
+    description:
+      'Rassemblement mensuel de véhicules anciens en tous genres, le dernier dimanche du mois au Champilambart, au cœur du vignoble nantais.',
+    venue_name: 'Le Champilambart',
+    city: 'Vallet',
+    department: 'Loire-Atlantique',
+    region: 'Pays de la Loire',
+    latitude: 47.162,
+    longitude: -1.266,
+    sundayOfMonth: -1,
+  },
 ]
 
 
 const MONTH_NAMES = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
-const ORDINALS = { 1: '1er', 2: '2e', 3: '3e', 4: '4e' } as const
+const ORDINALS = { 1: '1er', 2: '2e', 3: '3e', 4: '4e', [-1]: 'dernier' } as const
 
 export function getSeriesBySlug(slug: string): RecurringSeries | undefined {
   return RECURRING_SERIES.find((s) => s.slug === slug)
@@ -187,8 +226,13 @@ export function recurrenceLabel(series: RecurringSeries): string {
   return `${base} (${series.months.map((m) => MONTH_NAMES[m - 1]).join(', ')})`
 }
 
-// n-ième dimanche d'un mois, au format AAAA-MM-JJ (monthIndex0 peut dépasser 11)
+// n-ième dimanche d'un mois, au format AAAA-MM-JJ (monthIndex0 peut dépasser 11) ; n = -1 : dernier dimanche
 export function nthSundayOfMonth(year: number, monthIndex0: number, n: number): string {
+  if (n === -1) {
+    const last = new Date(Date.UTC(year, monthIndex0 + 1, 0)) // dernier jour du mois
+    last.setUTCDate(last.getUTCDate() - last.getUTCDay())
+    return last.toISOString().slice(0, 10)
+  }
   const first = new Date(Date.UTC(year, monthIndex0, 1))
   const dow = first.getUTCDay() // 0 = dimanche
   const offset = (7 - dow) % 7

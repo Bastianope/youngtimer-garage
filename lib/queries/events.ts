@@ -10,7 +10,7 @@ export type EventSourceType =
   | 'contribution_utilisateur'
   | 'autre'
 
-export type EventKind = 'rassemblement' | 'rallye'
+export type EventKind = 'rassemblement' | 'rallye' | 'vente_encheres'
 
 export type EventListItem = {
   id: string

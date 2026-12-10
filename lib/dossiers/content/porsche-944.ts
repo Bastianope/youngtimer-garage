@@ -14,6 +14,7 @@ export const porsche944: Dossier = {
   updatedAt: "2026-11-11",
   intro:
     "Moteur avant, boîte à l'arrière, répartition des masses quasi parfaite : la 944 est la Porsche des années 80 la plus accessible, et l'une des plus équilibrées à conduire. Son point faible est connu : un entretien des courroies qui ne pardonne pas l'oubli. Voici son histoire, ses versions, son entretien et ce qu'il faut vérifier avant d'acheter.",
+  cover: { src: "/images/porsche-944.jpg", alt: "Avant d'une Porsche 944 rouge dans un garage", position: "50% 45%" },
   blocks: [
     { type: "h2", id: "histoire", text: "1981 : la Porsche transaxle grand public" },
     {

@@ -13,6 +13,7 @@ export const renault5GtTurbo: Dossier = {
   updatedAt: "2026-11-02",
   intro:
     "Un bloc en fonte de 1,4 litre, un turbo Garrett, à peine plus de 800 kg : la Super 5 GT Turbo a été la petite bombe des années 80. Elle a aussi beaucoup souffert, et les exemplaires d'origine sont devenus rares. Voici son histoire, ses deux phases, et ce qu'il faut vérifier avant d'en acheter une.",
+  cover: { src: "/images/renault-5-gt-turbo-plate-blurred.jpg", alt: "Renault Super 5 GT Turbo blanche sur un parking de rassemblement" },
   blocks: [
     { type: "h2", id: "histoire", text: "1985 : la sportive de la Supercinq" },
     {

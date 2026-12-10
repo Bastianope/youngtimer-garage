@@ -1,11 +1,14 @@
 import type { DossierBlock } from "@/lib/dossiers/types";
 import { RichText } from "@/components/dossiers/rich-text";
+import { DossierFigure } from "@/components/dossiers/dossier-image";
 
 export function DossierBlocks({ blocks }: { blocks: DossierBlock[] }) {
   return (
     <>
       {blocks.map((block, i) => {
         switch (block.type) {
+          case "image":
+            return <DossierFigure key={i} image={block.image} />;
           case "h2":
             return (
               <h2

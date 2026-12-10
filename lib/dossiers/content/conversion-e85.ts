@@ -13,6 +13,7 @@ export const conversionE85: Dossier = {
   updatedAt: "2026-11-21",
   intro:
     "Avec un litre d'E85 autour de **0,90 €** contre plus de **2 €** pour le SP95-E10, la conversion au superéthanol fait de l'œil à beaucoup de propriétaires. Mais elle est très encadrée : boîtier homologué, installateur agréé, carte grise à modifier. Et pour une youngtimer, la question se pose surtout en termes d'âge et d'injection.",
+  cover: { src: "/images/garage-atelier-plate-blurred.jpg", alt: "Mercedes SL R107 noire dans un atelier", position: "50% 45%" },
   blocks: [
     { type: "h2", id: "cadre", text: "Ce que dit la loi" },
     {

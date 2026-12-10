@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { getAllDossiers, getDossierBySlug } from "@/lib/dossiers";
 import { CATEGORY_LABELS, type Dossier } from "@/lib/dossiers/types";
 import { DossierBlocks } from "@/components/dossiers/dossier-blocks";
+import { DossierFigure } from "@/components/dossiers/dossier-image";
 import { RichText } from "@/components/dossiers/rich-text";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
       url,
       publishedTime: dossier.publishedAt,
       modifiedTime: dossier.updatedAt,
+      ...(dossier.cover && { images: [{ url: dossier.cover.src, alt: dossier.cover.alt }] }),
     },
   };
 }
@@ -45,6 +47,9 @@ function buildArticleJsonLd(dossier: Dossier) {
     datePublished: dossier.publishedAt,
     dateModified: dossier.updatedAt,
     mainEntityOfPage: `${SITE_URL}/dossiers/${dossier.slug}`,
+    ...(dossier.cover && {
+      image: dossier.cover.src.startsWith("/") ? `${SITE_URL}${dossier.cover.src}` : dossier.cover.src,
+    }),
     author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   };
@@ -78,6 +83,8 @@ export default async function DossierPage({ params }: { params: Promise<PagePara
         Publié le {formatDate(dossier.publishedAt)}
         {dossier.updatedAt !== dossier.publishedAt && <> · mis à jour le {formatDate(dossier.updatedAt)}</>}
       </p>
+
+      {dossier.cover && <DossierFigure image={dossier.cover} priority />}
 
       <p className="mt-6 text-lg leading-relaxed text-black/80">
         <RichText text={dossier.intro} />

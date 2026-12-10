@@ -13,6 +13,7 @@ export const golf1: Dossier = {
   updatedAt: "2026-10-27",
   intro:
     "Elle devait succéder à une légende, la Coccinelle. Elle en est devenue une autre. La Golf 1 a imposé le modèle de la compacte moderne, et sa version GTI a popularisé la compacte sportive. Voici son histoire, ses moteurs, et tout ce qu'il faut vérifier avant d'en acheter une.",
+  cover: { src: "/images/volkswagen-golf-1-gti.jpg", alt: "Volkswagen Golf 1 GTI blanche exposée dans un musée" },
   blocks: [
     { type: "h2", id: "histoire", text: "De la Coccinelle à la Golf" },
     {

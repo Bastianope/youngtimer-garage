@@ -14,6 +14,7 @@ export const peugeot306S16: Dossier = {
   updatedAt: "2026-11-26",
   intro:
     "Longtemps restée dans l'ombre de la 205 GTI, la 306 S16 est aujourd'hui considérée comme l'une des meilleures compactes sportives des années 1990 : un châssis vif grâce à son train arrière autodirectionnel, puis un 2.0 de 167 ch avec la première boîte 6 de série de Peugeot. Voici son histoire, ses versions, et ce qu'il faut vérifier avant d'acheter.",
+  cover: { src: "/images/peugeot-306-cabriolet-plate-blurred.jpg", alt: "Peugeot 306 Cabriolet rouge en ville" },
   blocks: [
     { type: "h2", id: "histoire", text: "1993 : la remplaçante de la 309 GTI 16" },
     {

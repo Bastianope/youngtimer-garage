@@ -13,6 +13,7 @@ export const peugeot205Gti: Dossier = {
   updatedAt: "2026-11-02",
   intro:
     "Dans les années 80, la réponse française à la Golf GTI s'appelle 205 GTI. Légère, vive, joueuse, elle a fait la réputation de Peugeot pour une génération entière. Voici son histoire, la différence entre la 1.6 et la 1.9, et tout ce qu'il faut vérifier avant d'en acheter une.",
+  cover: { src: "/images/peugeot205-cti-plates-blurred.jpg", alt: "Deux Peugeot 205 sportives garées sous les arbres", position: "50% 70%" },
   blocks: [
     { type: "h2", id: "histoire", text: "1984 : Peugeot lance sa GTI" },
     {

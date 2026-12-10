@@ -13,6 +13,7 @@ export const golf2Gti: Dossier = {
   updatedAt: "2026-11-02",
   intro:
     "Plus grande, plus lourde et mieux finie que la première, la Golf 2 GTI a longtemps vécu dans l'ombre de son aînée et de la 205 GTI. Elle revient aujourd'hui sur le devant de la scène, notamment en 16 soupapes. Voici son histoire, ses trois moteurs, et ce qu'il faut vérifier avant d'en acheter une.",
+  cover: { src: "/images/golf2-gti-16v.jpg", alt: "Calandre d'une Volkswagen Golf 2 GTI rouge", position: "50% 35%" },
   blocks: [
     { type: "h2", id: "histoire", text: "1984 : une GTI plus mûre" },
     {

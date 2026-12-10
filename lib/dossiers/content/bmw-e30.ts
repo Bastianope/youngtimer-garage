@@ -13,6 +13,7 @@ export const bmwE30: Dossier = {
   updatedAt: "2026-11-02",
   intro:
     "Propulsion, six cylindres en ligne, ligne carrée et format compact : l'E30 coche toutes les cases du youngtimer allemand. Produite à plus de 2,3 millions d'exemplaires, elle reste abordable en 4 cylindres, quand la M3 est devenue une voiture de collection. Voici son histoire, ses moteurs, et ce qu'il faut vérifier avant d'acheter.",
+  cover: { src: "/images/bmwe30-plate-blurred.jpg", alt: "BMW Série 3 E30 coupé gris au coucher du soleil" },
   blocks: [
     { type: "h2", id: "histoire", text: "1982 : la deuxième Série 3" },
     {

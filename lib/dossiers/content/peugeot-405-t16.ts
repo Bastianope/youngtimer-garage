@@ -13,6 +13,7 @@ export const peugeot405T16: Dossier = {
   updatedAt: "2026-11-11",
   intro:
     "Elle porte le nom des 405 T16 victorieuses au Paris-Dakar et à Pikes Peak, mais ressemble presque trait pour trait à une 405 Mi16. Sous le capot, un 2 litres turbo à géométrie variable de 200 ch, et une transmission intégrale permanente. Produite à 1 046 exemplaires, c'est l'une des Peugeot de série les plus rares. Voici son histoire, sa technique et ses points faibles.",
+  cover: { src: "/images/peugeot-405-plate-blurred.jpg", alt: "Peugeot 405 rouge dans un rassemblement", caption: "Une 405 de la même génération que la T16" },
   blocks: [
     { type: "h2", id: "histoire", text: "1992 : une 405 de série à la hauteur de son nom" },
     {

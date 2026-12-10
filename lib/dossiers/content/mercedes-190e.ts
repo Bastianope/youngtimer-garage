@@ -13,6 +13,7 @@ export const mercedes190e: Dossier = {
   updatedAt: "2026-11-11",
   intro:
     "Avec la 190, Mercedes descend pour la première fois sur le terrain de la BMW Série 3, sans rien céder sur la qualité. Près de 1,9 million d'exemplaires plus tard, la « Baby Benz » est devenue l'un des youngtimers les plus faciles à vivre. Voici son histoire, ses moteurs, et ce qu'il faut vérifier avant d'en acheter une.",
+  cover: { src: "https://whojpjwwyclainfsaxwr.supabase.co/storage/v1/object/public/catalogue-images/models/73ccec30-b1cb-42c4-9b4a-e7a2c7b08ddc-1789927071153-Mercedes-Benz_W201_190_E_3.2_AMG_Classic-Gala_2021_1X7A0108.jpg", alt: "Mercedes-Benz 190 E 3.2 AMG (W201)", credit: { label: "Photo : Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W201_190_E_3.2_AMG_Classic-Gala_2021_1X7A0108.jpg" } },
   blocks: [
     { type: "h2", id: "histoire", text: "1982 : la plus petite des Mercedes" },
     {

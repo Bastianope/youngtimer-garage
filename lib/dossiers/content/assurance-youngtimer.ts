@@ -13,6 +13,7 @@ export const assuranceYoungtimer: Dossier = {
   updatedAt: "2026-11-11",
   intro:
     "Une voiture de 25 ans assurée comme une voiture de tous les jours est souvent mal couverte : en cas de vol ou de sinistre total, l'assureur rembourse sa valeur d'occasion, parfois très loin de son prix réel sur le marché des passionnés. Les contrats spécialisés corrigent ce problème, en échange de quelques conditions. Voici comment choisir.",
+  cover: { src: "/images/rassemblements/bmw-528i.jpg", alt: "BMW 528i et sportives des années 80 lors d'un rassemblement" },
   blocks: [
     { type: "h2", id: "contrats", text: "Contrat classique ou contrat spécialisé ?" },
     {

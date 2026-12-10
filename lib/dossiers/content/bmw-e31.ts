@@ -13,6 +13,7 @@ export const bmwE31: Dossier = {
   updatedAt: "2026-11-11",
   intro:
     "Phares escamotables, pas de montant central, V12 sous un capot interminable : la Série 8 est la plus spectaculaire des BMW des années 90. Moins de 31 000 exemplaires en dix ans, et une électronique en avance sur son temps, qui fait aujourd'hui toute la difficulté de son entretien. Voici son histoire, ses versions et ce qu'il faut vérifier avant d'acheter.",
+  cover: { src: "https://whojpjwwyclainfsaxwr.supabase.co/storage/v1/object/public/catalogue-images/models/638d2820-d81a-4aef-ae1b-c0272e5d4e1a-1789826440044-BMW_E31_850Ci_Arctic_Silver_Metallic_(1).jpg", alt: "BMW 850Ci E31 gris Arctic Silver", credit: { label: "Photo : Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:BMW_E31_850Ci_Arctic_Silver_Metallic_(1).jpg" } },
   blocks: [
     { type: "h2", id: "histoire", text: "1989 : la BMW la plus ambitieuse" },
     {

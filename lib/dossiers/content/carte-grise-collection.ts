@@ -14,6 +14,7 @@ export const carteGriseCollection: Dossier = {
   updatedAt: "2026-11-11",
   intro:
     "Contrôle technique espacé, carte grise moins chère, dérogations dans la plupart des ZFE : la mention « véhicule de collection » a de vrais avantages. Mais elle n'est accessible qu'à partir de 30 ans, et seulement pour une voiture restée d'origine. Voici les conditions, la démarche pas à pas et ce que ça change vraiment.",
+  cover: { src: "/images/rassemblements/musee-garage.jpg", alt: "Voitures anciennes alignées dans un garage-musée" },
   blocks: [
     {
       type: "callout",

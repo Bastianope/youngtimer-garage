@@ -13,6 +13,7 @@ export const alpineGtaA610: Dossier = {
   updatedAt: "2026-11-11",
   intro:
     "Châssis-poutre en acier, carrosserie en composite, V6 en porte-à-faux arrière : la GTA puis l'A610 prolongent la recette Alpine jusqu'en 1995. Produites à environ 7 300 exemplaires, elles sont aujourd'hui les GT françaises les plus abordables de la marque, à condition de bien regarder sous la caisse. Voici leur histoire, leurs versions et ce qu'il faut vérifier.",
+  cover: { src: "/images/renault-alpine-gta.jpg", alt: "Renault Alpine GTA blanche garée devant un panorama de montagnes" },
   blocks: [
     { type: "h2", id: "histoire", text: "1984 : la GTA prend la relève de l'A310" },
     {

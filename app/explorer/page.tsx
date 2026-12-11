@@ -136,6 +136,12 @@ export default async function ExplorerPage() {
             >
               Les grands rallyes 2027
             </Link>
+            <Link
+              href="/explorer/sp95"
+              className="inline-block border border-black text-black rounded px-4 py-2 text-sm"
+            >
+              Où trouver du SP95
+            </Link>
           </div>
         </div>
       </section>

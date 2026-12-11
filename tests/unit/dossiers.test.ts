@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { getAllDossiers, getDossierBySlug } from "@/lib/dossiers";
 
@@ -38,4 +40,23 @@ describe("dossiers", () => {
       if (d.category === "modele") expect(d.models.length, d.slug).toBeGreaterThan(0);
     }
   });
+
+  it("pointent vers des photos locales qui existent", () => {
+    for (const dossier of dossiers) {
+      const images = [
+        dossier.cover,
+        ...dossier.blocks.flatMap((block) => (block.type === "image" ? [block.image] : [])),
+      ];
+      for (const image of images) {
+        if (!image) continue;
+        expect(image.alt.length, `${dossier.slug} : texte alternatif`).toBeGreaterThan(5);
+        if (image.src.startsWith("/")) {
+          expect(existsSync(join(process.cwd(), "public", image.src)), `${dossier.slug} : ${image.src}`).toBe(true);
+        } else {
+          expect(image.src.startsWith("https://whojpjwwyclainfsaxwr.supabase.co/"), `${dossier.slug} : hôte d'image`).toBe(true);
+        }
+      }
+    }
+  });
 });
+

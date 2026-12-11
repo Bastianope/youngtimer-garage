@@ -8,7 +8,19 @@ export type DossierBlock =
   | { type: "list"; items: string[] }
   | { type: "facts"; rows: { label: string; value: string }[] }
   | { type: "table"; head: string[]; rows: string[][]; caption?: string }
-  | { type: "callout"; text: string; tone?: "info" | "warning" };
+  | { type: "callout"; text: string; tone?: "info" | "warning" }
+  | { type: "image"; image: DossierImage };
+
+// Photo d'un dossier. Chemin local (/images/…) ou image du catalogue (Supabase Storage).
+// Photo tierce (Wikimedia Commons…) : renseigner credit avec l'auteur et la licence.
+export type DossierImage = {
+  src: string;
+  alt: string;
+  caption?: string;
+  credit?: { label: string; url?: string };
+  // Cadrage CSS (object-position) pour les photos en portrait, ex. "50% 60%"
+  position?: string;
+};
 
 export type DossierCategory = "rallyes" | "modele" | "guide-achat" | "pratique";
 
@@ -26,6 +38,8 @@ export type Dossier = {
   publishedAt: string;
   updatedAt: string;
   intro: string;
+  // Photo d'en-tête, aussi utilisée pour la vignette de la liste et le partage (Open Graph)
+  cover?: DossierImage;
   blocks: DossierBlock[];
   sources: DossierSource[];
   // Fiches modèles du catalogue liées (maillage interne dans les deux sens)

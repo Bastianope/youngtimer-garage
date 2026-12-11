@@ -13,6 +13,7 @@ export const guideBmwE38E46: Dossier = {
   updatedAt: "2026-10-27",
   intro:
     "Deux BMW qui font aujourd'hui le pont entre occasion et youngtimer : la **Série 7 E38**, grande routière de prestige, et la **Série 3 E46**, la propulsion de référence du début des années 2000, jusqu'à la M3 CSL. Leurs prix restent accessibles, à condition de savoir quoi vérifier.",
+  cover: { src: "https://whojpjwwyclainfsaxwr.supabase.co/storage/v1/object/public/catalogue-images/models/df4d56b3-a7f7-46d4-be1f-dfec8a43c1b3-1791022715836-BMW_750iL_E38_(15205870996).jpg", alt: "BMW 750iL E38", credit: { label: "Photo : Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:BMW_750iL_E38_(15205870996).jpg" } },
   blocks: [
     { type: "h2", id: "e38", text: "BMW Série 7 E38 (1994-2001)" },
     {

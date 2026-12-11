@@ -13,6 +13,7 @@ export const rallyes2027: Dossier = {
   updatedAt: "2026-10-27",
   intro:
     "Traverser l'Europe au volant d'une ancienne, enchaîner les cols au petit matin, finir sur le port de Monaco ou la place des Lices : les grands rallyes font rêver bien au-delà des équipages. Voici le calendrier 2027 des épreuves qui comptent, ce qu'il faut savoir pour y participer… et celles qui ouvrent leurs portes aux **youngtimers**.",
+  cover: { src: "/images/rassemblements/parking-aerien.jpg", alt: "Vue aérienne d'un parking de voitures anciennes lors d'un rassemblement", position: "50% 40%" },
   blocks: [
     { type: "h2", id: "calendrier", text: "Le calendrier 2027 en un coup d'œil" },
     {

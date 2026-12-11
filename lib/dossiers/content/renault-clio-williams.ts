@@ -14,6 +14,7 @@ export const renaultClioWilliams: Dossier = {
   updatedAt: "2026-11-02",
   intro:
     "Bleu 449, jantes dorées, plaque numérotée : la Clio Williams est née pour homologuer la Clio en rallye et elle est devenue l'une des sportives françaises les plus recherchées. Sa cote attire aussi les répliques. Voici son histoire, ses séries, et comment reconnaître une vraie avant d'acheter.",
+  cover: { src: "/images/renault-clio-williams.jpg", alt: "Renault Clio Williams bleue aux jantes dorées sur une route de campagne" },
   blocks: [
     { type: "h2", id: "histoire", text: "1993 : une Clio pour le rallye" },
     {

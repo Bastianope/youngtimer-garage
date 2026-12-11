@@ -13,6 +13,7 @@ export const maserati3200Gt4200: Dossier = {
   updatedAt: "2026-11-22",
   intro:
     "Un V8 italien, une ligne signée Giugiaro et des feux arrière en boomerang : la 3200 GT a relancé Maserati à la fin des années 1990, et ses héritières 4200 ont démocratisé le V8 atmosphérique conçu avec Ferrari. Leur cote reste raisonnable, à condition de bien choisir.",
+  cover: { src: "/images/dossiers/maserati-3200-gt.jpg", alt: "Maserati 3200 GT bleue de 2001", credit: { label: "Photo : OSX / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:2001_Maserati_3200_GT_(M338)_coupe_(2015-07-14)_01.jpg" } },
   blocks: [
     { type: "h2", id: "histoire", text: "1998 : la renaissance sous l'ère Fiat-Ferrari" },
     {

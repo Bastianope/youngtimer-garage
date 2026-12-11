@@ -14,6 +14,7 @@ export const maseratiBiturbo: Dossier = {
   updatedAt: "2026-11-22",
   intro:
     "Elle a longtemps traîné la réputation de la Maserati qui casse. Pourtant la Biturbo a sauvé la marque dans les années 1980, et une voiture bien entretenue se révèle attachante : un V6 biturbo rageur, un intérieur cuir et bois, une ligne sobre et élégante. Voici son histoire, sa famille, et ce qu'il faut vérifier avant d'acheter.",
+  cover: { src: "/images/dossiers/maserati-biturbo.jpg", alt: "Maserati Biturbo E grise de 1985", credit: { label: "Photo : Mr.choppers / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:1985_Maserati_Biturbo_E,_front_left_(US).jpg" } },
   blocks: [
     { type: "h2", id: "histoire", text: "1981 : la Maserati d'Alejandro de Tomaso" },
     {

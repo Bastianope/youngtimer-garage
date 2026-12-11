@@ -13,6 +13,7 @@ export const nissan300zxZ32: Dossier = {
   updatedAt: "2026-11-11",
   intro:
     "Ligne basse, toit en T, V6 biturbo et quatre roues directrices : à sa sortie, la 300ZX Z32 était l'une des sportives les plus avancées du monde. Rare en France, où seul le biturbo a été vendu, elle reste bien moins chère que ses rivales européennes de l'époque. Sa technique a toutefois un prix à l'entretien. Voici son histoire, ses points faibles et ce qu'il faut vérifier avant d'acheter.",
+  cover: { src: "/images/dossiers/nissan-300zx-z32.jpg", alt: "Nissan 300ZX Twin Turbo jaune de 1991 au bord d'une rivière", credit: { label: "Photo : Cjp24 / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Nissan_300ZX_Twin_Turbo,_1991_(1).jpg" } },
   blocks: [
     { type: "h2", id: "histoire", text: "1989 : la Z entre dans l'ère du biturbo" },
     {

@@ -14,6 +14,7 @@ export const venturi: Dossier = {
   updatedAt: "2026-11-11",
   intro:
     "Deux anciens d'Heuliez qui veulent construire la GT française capable de rivaliser avec Porsche : c'est l'histoire de Venturi. Produites à quelques centaines d'exemplaires dans les Pays de la Loire, ses voitures sont parmi les youngtimers français les plus rares. Voici l'histoire de la marque, ses modèles et ce qu'il faut savoir avant d'en acheter une.",
+  cover: { src: "/images/dossiers/venturi-260.jpg", alt: "Venturi 260 noire dans un rassemblement", credit: { label: "Photo : Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Venturi_260_RF.jpg" } },
   blocks: [
     { type: "h2", id: "histoire", text: "1984 : la naissance de MVS" },
     {
@@ -48,6 +49,8 @@ export const venturi: Dossier = {
       ],
       caption: "D'après Automobile Sportive, Essais Autos et CarJager. Les chiffres de poids de la 260 Atlantique varient selon les sources (105 à 165 kg de moins que la 260 de série).",
     },
+
+    { type: "image", image: { src: "/images/dossiers/venturi-atlantique-300.jpg", alt: "Venturi Atlantique 300 bleue", caption: "Venturi Atlantique 300, la dernière GT de la marque", credit: { label: "Photo : Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:1998_Venturi_Atlantique_300_1.jpg" } } },
 
     { type: "h2", id: "entretien", text: "Entretien et pannes courantes" },
     {

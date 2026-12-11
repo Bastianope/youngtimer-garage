@@ -72,7 +72,11 @@ export function parseSp95Stations(rows: RawRow[], now: Date = new Date()): Sp95S
 
 export async function getSp95Stations(): Promise<Sp95Station[] | null> {
   try {
-    const response = await fetch(EXPORT_URL, { next: { revalidate: 3600 } });
+    // Délai maximal : un serveur de données lent ne doit jamais bloquer le build ni la page
+    const response = await fetch(EXPORT_URL, {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(20000),
+    });
     if (!response.ok) return null;
     const rows = (await response.json()) as RawRow[];
     return Array.isArray(rows) ? parseSp95Stations(rows) : null;

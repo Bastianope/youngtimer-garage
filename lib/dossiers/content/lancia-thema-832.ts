@@ -13,6 +13,7 @@ export const lanciaThema832: Dossier = {
   updatedAt: "2026-11-11",
   intro:
     "Une berline familiale sobre, avec un aileron qui sort d'un bouton et, sous le capot, un V8 dérivé de la Ferrari 308 : la Thema 8.32 est l'une des voitures les plus étonnantes des années 80. Produite à moins de 4 000 exemplaires, elle reste bien moins chère qu'une Ferrari, mais son entretien n'a rien d'une Lancia ordinaire. Voici ce qu'il faut savoir.",
+  cover: { src: "/images/dossiers/lancia-thema-832.jpg", alt: "Lancia Thema 8.32 rouge", credit: { label: "Photo : Tony Harrison / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Lancia_Thema_Ferrari_8.32.jpg" } },
   blocks: [
     { type: "h2", id: "histoire", text: "1986 : un cœur de Ferrari dans une Lancia" },
     {

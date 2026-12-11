@@ -13,6 +13,7 @@ export const mazdaMx5Na: Dossier = {
   updatedAt: "2026-11-11",
   intro:
     "Phares escamotables, propulsion, moins d'une tonne et une boîte courte et précise : la première MX-5 a ressuscité le petit roadster à l'anglaise, avec la fiabilité japonaise en plus. Elle reste l'un des youngtimers les plus accessibles. Voici son histoire, son entretien, ses pannes courantes, et ce qu'il faut vérifier avant d'en acheter une.",
+  cover: { src: "/images/dossiers/mazda-mx5-na.jpg", alt: "Mazda MX-5 NA rouge capote fermée", credit: { label: "Photo : LouieRBLX / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:1989–1997_Mazda_MX-5_Miata.jpg" } },
   blocks: [
     { type: "h2", id: "histoire", text: "1989 : le roadster revient" },
     {

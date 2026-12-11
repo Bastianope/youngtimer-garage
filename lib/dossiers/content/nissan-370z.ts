@@ -13,6 +13,7 @@ export const nissan370z: Dossier = {
   updatedAt: "2026-11-11",
   intro:
     "Dernier coupé Z vendu en France, la 370Z a quitté le catalogue en 2020, chassée par un malus de 20 000 €. Son successeur n'a jamais été importé en Europe. Un V6 atmosphérique de 3,7 litres, une propulsion et une boîte manuelle : la recette devient rare, et la 370Z prend doucement le chemin du youngtimer. Voici ses versions, ses pannes connues et ce qu'il faut vérifier avant d'acheter.",
+  cover: { src: "/images/dossiers/nissan-370z.jpg", alt: "Nissan 370Z grise vue de trois quarts avant", credit: { label: "Photo : M 93 / Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Nissan_370Z_front_20100718.jpg" } },
   blocks: [
     { type: "h2", id: "histoire", text: "2009 : la Z passe à 3,7 litres" },
     {

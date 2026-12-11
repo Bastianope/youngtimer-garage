@@ -13,6 +13,7 @@ export const renaultSportSpider: Dossier = {
   updatedAt: "2026-11-11",
   intro:
     "Pas de toit, pas d'ABS, pas de direction assistée, et sur les premiers exemplaires, pas même de pare-brise : le Renault Sport Spider est la voiture la plus radicale jamais vendue par Renault. Produit à 1 726 exemplaires à Dieppe, il est devenu un objet de collection. Voici son histoire, ses deux versions et ce qu'il faut vérifier avant d'en acheter un.",
+  cover: { src: "/images/dossiers/renault-sport-spider.jpg", alt: "Renault Sport Spider jaune avec saute-vent", credit: { label: "Photo : Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:Renault_Sport_Spider.jpg" } },
   blocks: [
     { type: "h2", id: "histoire", text: "1995 : une barquette pour relancer Renault Sport" },
     {

@@ -2,7 +2,8 @@
 
 import dynamic from 'next/dynamic'
 import { useState } from 'react'
-import type { Sp95Station } from '@/lib/fuel/sp95-stations'
+import type { FuelStation } from '@/lib/fuel/sp95-stations'
+import { SP95_LABELS, type FuelLabels } from '@/lib/fuel/labels'
 
 const Sp95Map = dynamic(() => import('@/components/fuel/sp95-map').then((mod) => mod.Sp95Map), {
   ssr: false,
@@ -19,7 +20,7 @@ function distanceKm(a: [number, number], b: [number, number]) {
 
 const price = (value: number) => `${value.toFixed(3).replace('.', ',')} €`
 
-export function Sp95Finder({ stations }: { stations: Sp95Station[] }) {
+export function Sp95Finder({ stations, labels = SP95_LABELS }: { stations: FuelStation[]; labels?: FuelLabels }) {
   const [position, setPosition] = useState<[number, number] | null>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
 
@@ -57,7 +58,7 @@ export function Sp95Finder({ stations }: { stations: Sp95Station[] }) {
         >
           {status === 'loading' ? 'Localisation…' : 'Stations autour de moi'}
         </button>
-        <p className="text-sm text-black/60">{stations.length.toLocaleString('fr-FR')} stations vendent du SP95 (E5) en France</p>
+        <p className="text-sm text-black/60">{stations.length.toLocaleString('fr-FR')} stations vendent du {labels.fuel} en France</p>
       </div>
       {status === 'error' && (
         <p className="mb-3 text-sm text-[#C81E1E]">
@@ -65,11 +66,11 @@ export function Sp95Finder({ stations }: { stations: Sp95Station[] }) {
         </p>
       )}
 
-      <Sp95Map stations={stations} target={position} />
+      <Sp95Map stations={stations} target={position} labels={labels} />
 
       {nearest.length > 0 && (
         <div className="mt-4">
-          <h3 className="font-semibold">Les 5 stations SP95 les plus proches</h3>
+          <h3 className="font-semibold">Les 5 stations {labels.fuel} les plus proches</h3>
           <ul className="mt-2 divide-y divide-black/10 rounded-md border border-black/10">
             {nearest.map(({ station, km }) => {
               const [lat, lon, sp95, sp98, city, cp, address] = station
@@ -81,8 +82,8 @@ export function Sp95Finder({ stations }: { stations: Sp95Station[] }) {
                   </span>
                   <span className="flex items-baseline gap-3">
                     <span>
-                      SP95 <strong>{price(sp95)}</strong>
-                      {sp98 > 0 && <span className="text-black/50"> · SP98 {price(sp98)}</span>}
+                      {labels.fuel} <strong>{price(sp95)}</strong>
+                      {sp98 > 0 && <span className="text-black/50"> · {labels.compare} {price(sp98)}</span>}
                     </span>
                     <a
                       href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`}

@@ -48,3 +48,19 @@ describe("parseSp95Stations", () => {
     expect(station[1]).toBeCloseTo(-3.573);
   });
 });
+
+describe("parseFuelStations (E85)", () => {
+  it("lit le prix E85 et le compare au SP95-E10", async () => {
+    const { parseFuelStations } = await import("@/lib/fuel/sp95-stations");
+    const stations = parseFuelStations(
+      [
+        { adresse: "ZA de Kerhervé", ville: "Quimper", cp: "29000", geom: { lat: 48, lon: -4.1 }, e85_prix: 0.899, e85_maj: "2026-12-10T08:00:00Z", e10_prix: 1.989 },
+        { adresse: "x", ville: "y", cp: "1", geom: { lat: 45, lon: 5 }, e85_prix: 0.2, e85_maj: "2026-12-10T08:00:00Z" },
+      ],
+      "e85",
+      "e10",
+      now,
+    );
+    expect(stations).toEqual([[48, -4.1, 0.899, 1.989, "Quimper", "29000", "ZA de Kerhervé", "2026-12-10"]]);
+  });
+});

@@ -3,7 +3,8 @@
 import { useEffect } from 'react'
 import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
-import type { Sp95Station } from '@/lib/fuel/sp95-stations'
+import type { FuelStation } from '@/lib/fuel/sp95-stations'
+import { SP95_LABELS, type FuelLabels } from '@/lib/fuel/labels'
 
 const price = (value: number) => `${value.toFixed(3).replace('.', ',')} €/l`
 
@@ -15,7 +16,15 @@ function FlyTo({ target }: { target: [number, number] | null }) {
   return null
 }
 
-export function Sp95Map({ stations, target }: { stations: Sp95Station[]; target: [number, number] | null }) {
+export function Sp95Map({
+  stations,
+  target,
+  labels = SP95_LABELS,
+}: {
+  stations: FuelStation[]
+  target: [number, number] | null
+  labels?: FuelLabels
+}) {
   return (
     <MapContainer
       center={[46.6, 2.4]}
@@ -33,22 +42,24 @@ export function Sp95Map({ stations, target }: { stations: Sp95Station[]; target:
           key={`${lat},${lon},${address}`}
           center={[lat, lon]}
           radius={5}
-          pathOptions={{ color: '#7f1212', weight: 1, fillColor: '#C81E1E', fillOpacity: 0.8 }}
+          pathOptions={{ color: labels.border, weight: 1, fillColor: labels.color, fillOpacity: 0.8 }}
         >
           <Popup>
             <strong>{address}</strong>
             <br />
             {cp} {city}
             <br />
-            SP95 (E5) : <strong>{price(sp95)}</strong>
+            {labels.fuel} : <strong>{price(sp95)}</strong>
             {sp98 > 0 && (
               <>
                 <br />
-                SP98 (E5) : {price(sp98)}
+                {labels.compare} : {price(sp98)}
               </>
             )}
             <br />
-            <span style={{ color: '#666' }}>Prix SP95 du {new Date(updatedAt).toLocaleDateString('fr-FR')}</span>
+            <span style={{ color: '#666' }}>
+              Prix {labels.fuel} du {new Date(updatedAt).toLocaleDateString('fr-FR')}
+            </span>
             <br />
             <a
               href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`}

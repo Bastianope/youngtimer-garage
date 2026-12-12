@@ -142,6 +142,12 @@ export default async function ExplorerPage() {
             >
               Où trouver du SP95
             </Link>
+            <Link
+              href="/explorer/e85"
+              className="inline-block border border-black text-black rounded px-4 py-2 text-sm"
+            >
+              Carte des stations E85
+            </Link>
           </div>
         </div>
       </section>

@@ -6,7 +6,7 @@ export const mazdaMx5Na: Dossier = {
   slug: "mazda-mx-5-na-histoire-entretien-pannes-achat",
   category: "modele",
   title: "Mazda MX-5 NA : l'histoire, l'entretien, les pannes courantes et comment bien l'acheter",
-  seoTitle: "Mazda MX-5 NA : histoire, entretien, pannes, prix et achat",
+  seoTitle: "Mazda MX-5 NA (1989-1998) : prix, rouille, pannes et achat",
   description:
     "La MX-5 NA de 1989 à 1998 : 1.6 de 115 et 90 ch, 1.8 de 130 ch, séries spéciales françaises, entretien, pannes courantes, rouille et prix observés en 2026.",
   publishedAt: "2026-11-11",

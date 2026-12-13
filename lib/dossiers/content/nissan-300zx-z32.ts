@@ -6,7 +6,7 @@ export const nissan300zxZ32: Dossier = {
   slug: "nissan-300zx-z32-twin-turbo-entretien-pannes-achat",
   category: "modele",
   title: "Nissan 300ZX (Z32) Twin Turbo : l'histoire de la GT japonaise, son entretien et comment bien l'acheter",
-  seoTitle: "Nissan 300ZX Z32 Twin Turbo : histoire, pannes, entretien et prix",
+  seoTitle: "Nissan 300ZX Z32 : fiabilité, pannes, prix et guide d'achat",
   description:
     "La Nissan 300ZX Z32 de 1989 à 2000 : V6 biturbo de 280 ch, quatre roues directrices HICAS, pannes courantes, courroie de distribution, points à vérifier et prix.",
   publishedAt: "2026-11-11",

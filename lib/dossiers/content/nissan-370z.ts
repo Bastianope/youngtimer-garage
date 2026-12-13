@@ -6,7 +6,7 @@ export const nissan370z: Dossier = {
   slug: "nissan-370z-v6-fiabilite-pannes-prix-achat",
   category: "modele",
   title: "Nissan 370Z : fiabilité, pannes connues et comment bien acheter le futur youngtimer",
-  seoTitle: "Nissan 370Z : fiabilité, problèmes connus, Nismo et prix d'occasion",
+  seoTitle: "Nissan 370Z d'occasion : fiabilité, pannes connues et prix",
   description:
     "La Nissan 370Z de 2009 à 2020 : V6 3.7 de 328 à 344 ch, Nismo et Roadster, pannes connues (joints de galerie d'huile, émetteur d'embrayage), entretien et prix.",
   publishedAt: "2026-11-11",

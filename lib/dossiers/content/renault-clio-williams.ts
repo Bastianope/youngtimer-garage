@@ -7,7 +7,7 @@ export const renaultClioWilliams: Dossier = {
   slug: "renault-clio-williams-histoire-series-authenticite-achat",
   category: "modele",
   title: "Renault Clio Williams : l'histoire, les séries, et comment reconnaître une vraie",
-  seoTitle: "Clio Williams : histoire, séries, authenticité, prix et achat",
+  seoTitle: "Clio Williams : vraie ou fausse ? Séries, prix et guide d'achat",
   description:
     "La Clio Williams de 1993 à 1996 : 2.0 16S de 150 ch, séries numérotées et phase 2, comment repérer une fausse, points à vérifier et prix observés en 2026.",
   publishedAt: "2026-11-02",

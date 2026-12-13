@@ -8,6 +8,7 @@ import { bmwE30 } from "@/lib/dossiers/content/bmw-e30";
 import { renault5GtTurbo } from "@/lib/dossiers/content/renault-5-gt-turbo";
 import { renaultClioWilliams } from "@/lib/dossiers/content/renault-clio-williams";
 import { conversionE85 } from "@/lib/dossiers/content/conversion-e85";
+import { mercedes500eW124 } from "@/lib/dossiers/content/mercedes-500e-w124";
 import { peugeot306S16 } from "@/lib/dossiers/content/peugeot-306-s16";
 import { maseratiBiturbo } from "@/lib/dossiers/content/maserati-biturbo";
 import { maserati3200Gt4200 } from "@/lib/dossiers/content/maserati-3200-gt-4200";
@@ -27,6 +28,7 @@ import { nissan300zxZ32 } from "@/lib/dossiers/content/nissan-300zx-z32";
 
 // Ordre d'affichage : le plus récent d'abord
 const DOSSIERS: Dossier[] = [
+  mercedes500eW124,
   peugeot306S16,
   maseratiBiturbo,
   maserati3200Gt4200,

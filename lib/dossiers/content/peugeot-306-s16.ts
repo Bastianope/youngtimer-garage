@@ -7,7 +7,7 @@ export const peugeot306S16: Dossier = {
   slug: "peugeot-306-s16-gti-6-rallye-histoire-achat",
   category: "modele",
   title: "Peugeot 306 S16 : l'histoire, les versions, et comment bien l'acheter",
-  seoTitle: "Peugeot 306 S16 et GTI-6 : histoire, versions, points faibles et prix",
+  seoTitle: "Peugeot 306 S16 phase 1 et 167 ch : prix, points faibles, achat",
   description:
     "La 306 S16 de 1993 à 2001 : phase 1 ACAV, 167 ch et boîte 6, GTI-6 et Rallye anglaises, 306 Maxi, les points à vérifier et les prix observés.",
   publishedAt: "2026-11-26",

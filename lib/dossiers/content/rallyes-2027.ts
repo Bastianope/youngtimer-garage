@@ -6,7 +6,7 @@ export const rallyes2027: Dossier = {
   slug: "grands-rallyes-voitures-de-collection-2027",
   category: "rallyes",
   title: "Les grands rallyes de voitures de collection et de sport en 2027",
-  seoTitle: "Grands rallyes de voitures de collection 2027 : dates, parcours, budget",
+  seoTitle: "Rallyes de voitures de collection 2027 : dates, inscription, budget",
   description:
     "Monte-Carlo Historique, Tour Auto, 1000 Miglia, Rallye des Princesses, Gumball 3000… Dates 2027, parcours, voitures admises et budget des grands rallyes.",
   publishedAt: "2026-10-27",

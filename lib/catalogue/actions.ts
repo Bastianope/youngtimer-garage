@@ -111,7 +111,7 @@ export async function updateModelCoverImage(modelId: string, imageUrl: string) {
   const supabase = await createClient();
   const { error } = await supabase
     .from("car_models")
-    .update({ cover_image_url: imageUrl })
+    .update({ cover_image_url: imageUrl, cover_image_credit: null, cover_image_credit_url: null })
     .eq("id", modelId);
 
   if (error) {

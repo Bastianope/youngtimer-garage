@@ -27,9 +27,11 @@ import { lanciaThema832 } from "@/lib/dossiers/content/lancia-thema-832";
 import { bmwE31 } from "@/lib/dossiers/content/bmw-e31";
 import { nissan370z } from "@/lib/dossiers/content/nissan-370z";
 import { nissan300zxZ32 } from "@/lib/dossiers/content/nissan-300zx-z32";
+import { carplayYoungtimer } from "@/lib/dossiers/content/carplay-youngtimer";
 
 // Ordre d'affichage : le plus récent d'abord
 const DOSSIERS: Dossier[] = [
+  carplayYoungtimer,
   bmwZ4E85,
   bmwZ3,
   mercedes500eW124,

@@ -52,6 +52,9 @@ describe("dossiers", () => {
         expect(image.alt.length, `${dossier.slug} : texte alternatif`).toBeGreaterThan(5);
         if (image.src.startsWith("/")) {
           expect(existsSync(join(process.cwd(), "public", image.src)), `${dossier.slug} : ${image.src}`).toBe(true);
+        } else if (image.src.startsWith("https://upload.wikimedia.org/wikipedia/commons/")) {
+          // Photo Wikimedia Commons : le crédit (auteur, licence) est obligatoire.
+          expect(image.credit?.label, `${dossier.slug} : crédit de la photo Wikimedia`).toBeTruthy();
         } else {
           expect(image.src.startsWith("https://whojpjwwyclainfsaxwr.supabase.co/"), `${dossier.slug} : hôte d'image`).toBe(true);
         }

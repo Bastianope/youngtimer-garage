@@ -109,12 +109,30 @@ export default async function ModelDetailPage({
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       {model.cover_image_url ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={model.cover_image_url}
-          alt={`${model.car_makes?.name} ${model.name}`}
-          className="mb-6 h-64 w-full rounded-md object-cover"
-        />
+        <figure className="mb-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={model.cover_image_url}
+            alt={`${model.car_makes?.name} ${model.name}`}
+            className="h-64 w-full rounded-md object-cover"
+          />
+          {model.cover_image_credit ? (
+            <figcaption className="mt-1 text-xs text-black/50">
+              {model.cover_image_credit_url ? (
+                <a
+                  href={model.cover_image_credit_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2"
+                >
+                  {model.cover_image_credit}
+                </a>
+              ) : (
+                model.cover_image_credit
+              )}
+            </figcaption>
+          ) : null}
+        </figure>
       ) : null}
 
       <div className="mt-4">

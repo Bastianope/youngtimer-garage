@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "whojpjwwyclainfsaxwr.supabase.co",
       },
+      // Photos sous licence libre de Wikimedia Commons (catalogue et dossiers), toujours créditées.
+      {
+        protocol: "https",
+        hostname: "upload.wikimedia.org",
+        pathname: "/wikipedia/commons/**",
+      },
     ],
   },
   // Adresse courte imprimée sur les flyers (QR code) : la destination peut changer sans réimprimer.

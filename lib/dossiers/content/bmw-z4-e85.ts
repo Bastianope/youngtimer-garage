@@ -15,6 +15,12 @@ export const bmwZ4E85: Dossier = {
   updatedAt: "2026-12-25",
   intro:
     "Après la Z3 rétro, BMW change de ton : la Z4 E85 arrive en 2002 avec des lignes tendues et anguleuses, une caisse bien plus rigide et des six-cylindres jusqu'à 3 litres. Quatre ans plus tard viennent le Coupé E86 et les Z4 M, équipées du moteur de la M3 E46. Les versions courantes restent abordables, tandis que les Z4 M, et surtout le M Coupé, sont déjà recherchées. Voici leur histoire et ce qu'il faut vérifier avant d'acheter.",
+  cover: {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/BMW_Z4_M_Coupe_%289682972010%29.jpg/1280px-BMW_Z4_M_Coupe_%289682972010%29.jpg",
+    alt: "BMW Z4 M Coupé (E86)",
+    caption: "BMW Z4 M Coupé (E86).",
+    credit: { label: "Photo : FotoSleuth, CC BY 2.0, via Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/File:BMW_Z4_M_Coupe_(9682972010).jpg" },
+  },
   blocks: [
     { type: "h2", id: "histoire", text: "Une rupture avec la Z3" },
     {

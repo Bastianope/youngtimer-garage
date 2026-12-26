@@ -8,6 +8,7 @@ import { bmwE30 } from "@/lib/dossiers/content/bmw-e30";
 import { renault5GtTurbo } from "@/lib/dossiers/content/renault-5-gt-turbo";
 import { renaultClioWilliams } from "@/lib/dossiers/content/renault-clio-williams";
 import { conversionE85 } from "@/lib/dossiers/content/conversion-e85";
+import { vwSciroccoCorrado } from "@/lib/dossiers/content/vw-scirocco-corrado";
 import { bmwZ4E85 } from "@/lib/dossiers/content/bmw-z4-e85";
 import { bmwZ3 } from "@/lib/dossiers/content/bmw-z3";
 import { mercedes500eW124 } from "@/lib/dossiers/content/mercedes-500e-w124";
@@ -31,6 +32,7 @@ import { carplayYoungtimer } from "@/lib/dossiers/content/carplay-youngtimer";
 
 // Ordre d'affichage : le plus récent d'abord
 const DOSSIERS: Dossier[] = [
+  vwSciroccoCorrado,
   carplayYoungtimer,
   bmwZ4E85,
   bmwZ3,

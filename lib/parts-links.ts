@@ -14,3 +14,9 @@ export function leboncoinSearchUrl(makeName: string, modelName: string) {
 export function ovokoSearchUrl(makeName: string, modelName: string) {
   return `https://ovoko.fr/chercher?q=${encodeURIComponent(leboncoinSearchQuery(makeName, modelName))}`;
 }
+
+// Pneus sur 123pneus.fr, par lien affilié Awin (programme 7235, signalé sous le lien) ;
+// clickref : page d'origine, ex. « fiche-bmw-serie-8 »
+export function pneus123Url(clickref: string) {
+  return `https://www.awin1.com/cread.php?awinmid=7235&awinaffid=3200408&clickref=${encodeURIComponent(clickref)}&ued=${encodeURIComponent("https://www.123pneus.fr/")}`;
+}

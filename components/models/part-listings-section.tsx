@@ -214,7 +214,7 @@ export function PartListingsView({
       {makeName && modelName && (
         <p className="mt-2 text-xs text-black/50">
           Le lien 123pneus.fr est affilié : Youngtimer Garage peut toucher une commission, sans surcoût pour toi.
-          Avant d'acheter, lis notre{" "}
+          Avant d’acheter, lis notre{" "}
           <Link href="/dossiers/pneus-youngtimer-age-dimensions-choix" className="underline">
             dossier sur les pneus de youngtimer
           </Link>

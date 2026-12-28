@@ -9,7 +9,7 @@ import {
   renewPartListingAction,
 } from "@/lib/actions/part-listings";
 import { PartListingNotice } from "@/components/models/part-listing-notice";
-import { leboncoinSearchQuery, leboncoinSearchUrl, ovokoSearchUrl } from "@/lib/parts-links";
+import { leboncoinSearchQuery, leboncoinSearchUrl, ovokoSearchUrl, pneus123Url } from "@/lib/parts-links";
 import { getModelPartLinks, type PartLink } from "@/lib/queries/part-links";
 
 type Props = {
@@ -198,6 +198,27 @@ export function PartListingsView({
               <span aria-hidden="true">↗</span>
             </a>
           )}
+          {makeName && modelName && (
+            <a
+              href={pneus123Url(`fiche-${makeSlug}-${modelSlug}`)}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-md border border-black/20 px-3 py-1.5 text-sm hover:bg-black/5"
+            >
+              Pneus sur 123pneus.fr
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </p>
+      )}
+      {makeName && modelName && (
+        <p className="mt-2 text-xs text-black/50">
+          Le lien 123pneus.fr est affilié : Youngtimer Garage peut toucher une commission, sans surcoût pour toi.
+          Avant d'acheter, lis notre{" "}
+          <Link href="/dossiers/pneus-youngtimer-age-dimensions-choix" className="underline">
+            dossier sur les pneus de youngtimer
+          </Link>
+          .
         </p>
       )}
       <Suspense fallback={null}>

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getModelByIdForAdmin, getGenerationsForModel } from "@/lib/queries/catalogue";
 import { createOwnedVehicleAction } from "@/app/garage/ajouter/vehicule/actions";
+import { PendingSubmitButton } from "@/components/ui/pending-submit-button";
 
 export default async function AjouterVehiculePage({
   searchParams,
@@ -106,9 +107,9 @@ export default async function AjouterVehiculePage({
           </select>
         </label>
 
-        <button type="submit" className="w-full rounded-md bg-black px-4 py-2 text-sm text-white">
+        <PendingSubmitButton className="w-full rounded-md bg-black px-4 py-2 text-sm text-white">
           Créer mon véhicule
-        </button>
+        </PendingSubmitButton>
       </form>
     </div>
   );

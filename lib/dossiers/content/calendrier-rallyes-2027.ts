@@ -31,7 +31,7 @@ export const calendrierRallyes2027: Dossier = {
     },
     {
       type: "p",
-      text: "La saison démarre par la **Traversée de Paris hivernale** : environ 700 véhicules de plus de trente ans traversent la capitale d'est en ouest au petit matin. Fin janvier, le **Monte-Carlo Historique** fait converger vers Monaco les modèles ayant couru le Monte-Carlo, avec un départ français à Reims. Tout savoir sur ce rallye dans notre dossier sur les [grands rallyes 2027](/dossiers/grands-rallyes-voitures-de-collection-2027).",
+      text: "La saison démarre par la **Traversée de Paris hivernale** : environ 700 véhicules de plus de trente ans traversent la capitale d'est en ouest au petit matin. Fin janvier, le **Monte-Carlo Historique** fait converger vers Monaco les modèles ayant couru le Monte-Carlo, avec un départ français à Reims. Tout savoir sur ce rallye dans notre dossier sur les [grands rallyes 2027](/dossiers/grands-rallyes-voitures-de-collection-2027). Tu montes à **Rétromobile** ? Horaires, billets et prix du trajet depuis ta ville sont dans notre guide du [week-end Rétromobile](/dossiers/week-end-retromobile-2027-paris).",
     },
 
     { type: "h2", id: "printemps", text: "Avril à juin 2027" },

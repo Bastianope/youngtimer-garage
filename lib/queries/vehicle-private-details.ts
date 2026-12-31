@@ -74,12 +74,7 @@ export async function saveVehiclePrivateDetails(vehicleId: string, details: Vehi
   const { data: userData, error: userError } = await getCachedUser();
   if (userError || !userData.user) throw new Error("Utilisateur non authentifié");
 
-  if (!hasPrivateDetails(details)) {
-    const { error } = await supabase.from("vehicle_private_details").delete().eq("vehicle_id", vehicleId);
-    if (error) throw error;
-    return;
-  }
-
+  // Upsert sans supprimer la ligne : elle porte aussi le VIN et le numéro de châssis
   const { error } = await supabase.from("vehicle_private_details").upsert(
     {
       vehicle_id: vehicleId,

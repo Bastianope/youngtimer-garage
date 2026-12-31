@@ -83,10 +83,12 @@ type PublishedGenerationRow = {
   };
 };
 
+type PrivateIdentifiersRow = { vin: string | null; chassis_number: string | null };
+
 type VehicleRow = {
   id: string;
-  vin: string | null;
-  chassis_number: string | null;
+  // Infos privées (RLS : propriétaire seul) ; null pour un visiteur ou sans saisie
+  vehicle_private_details: PrivateIdentifiersRow | PrivateIdentifiersRow[] | null;
   model_year: number | null;
   mileage_km: number | null;
   privacy_level: VehiclePrivacyLevel;
@@ -113,7 +115,22 @@ type VehicleRow = {
 };
 
 const VEHICLE_SELECT =
-  "id, vin, chassis_number, model_year, mileage_km, privacy_level, created_at, purchase_price_amount, purchase_date, description, options, version_id, vehicle_type, annual_mileage_km, mileage_recorded_at, car_generations!inner(id, name, car_models!inner(id, name, slug, parts_search_url, car_makes!inner(name, slug)))";
+  "id, vehicle_private_details(vin, chassis_number), model_year, mileage_km, privacy_level, created_at, purchase_price_amount, purchase_date, description, options, version_id, vehicle_type, annual_mileage_km, mileage_recorded_at, car_generations!inner(id, name, car_models!inner(id, name, slug, parts_search_url, car_makes!inner(name, slug)))";
+
+// VIN et numéro de châssis : rangés dans vehicle_private_details, lisible par le seul propriétaire
+async function savePrivateIdentifiers(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  vehicleId: string,
+  vin: string | null,
+  chassisNumber: string | null,
+  createEmpty: boolean,
+): Promise<void> {
+  if (!createEmpty && vin === null && chassisNumber === null) return;
+  const { error } = await supabase
+    .from("vehicle_private_details")
+    .upsert({ vehicle_id: vehicleId, vin, chassis_number: chassisNumber }, { onConflict: "vehicle_id" });
+  if (error) throw error;
+}
 
 function mapGenerationRow(row: PublishedGenerationRow): VehicleGenerationSearchResult {
   return {
@@ -128,12 +145,15 @@ function mapGenerationRow(row: PublishedGenerationRow): VehicleGenerationSearchR
 }
 
 function mapVehicleRow(row: VehicleRow): VehicleWithModel {
+  const privateRow = Array.isArray(row.vehicle_private_details)
+    ? row.vehicle_private_details[0] ?? null
+    : row.vehicle_private_details;
   return {
     id: row.id,
     generationId: row.car_generations.id,
     versionId: row.version_id,
-    vin: row.vin,
-    chassisNumber: row.chassis_number,
+    vin: privateRow?.vin ?? null,
+    chassisNumber: privateRow?.chassis_number ?? null,
     modelYear: row.model_year,
     mileageKm: row.mileage_km,
     privacyLevel: row.privacy_level,
@@ -216,8 +236,6 @@ export async function createVehicleWithOwnership(input: CreateVehicleInput): Pro
     .insert({
       generation_id: input.generationId,
       version_id: input.versionId,
-      vin: input.vin,
-      chassis_number: input.chassisNumber,
       model_year: input.modelYear,
       mileage_km: input.mileageKm,
       mileage_recorded_at: input.mileageKm !== null ? today() : null,
@@ -236,6 +254,8 @@ export async function createVehicleWithOwnership(input: CreateVehicleInput): Pro
   });
 
   if (ownershipError) throw ownershipError;
+
+  await savePrivateIdentifiers(supabase, vehicle.id as string, input.vin, input.chassisNumber, false);
 
   return vehicle.id as string;
 }
@@ -256,8 +276,6 @@ export async function updateVehicle(vehicleId: string, input: UpdateVehicleInput
       ...(mileageChanged ? { mileage_recorded_at: today() } : {}),
       generation_id: input.generationId,
       version_id: input.versionId,
-      vin: input.vin,
-      chassis_number: input.chassisNumber,
       model_year: input.modelYear,
       mileage_km: input.mileageKm,
       privacy_level: input.privacyLevel,
@@ -272,6 +290,8 @@ export async function updateVehicle(vehicleId: string, input: UpdateVehicleInput
 
   if (error) throw error;
   if (!data) throw new Error("Véhicule introuvable ou non autorisé.");
+
+  await savePrivateIdentifiers(supabase, vehicleId, input.vin, input.chassisNumber, true);
 }
 
 export async function getVehiclesForCurrentOwner(): Promise<VehicleWithModel[]> {
@@ -355,8 +375,6 @@ export async function createOwnedVehicleAndGarageItem(input: CreateOwnedVehicleI
       id: vehicleId,
       generation_id: input.generationId,
       version_id: input.versionId,
-      vin: input.vin,
-      chassis_number: input.chassisNumber,
       model_year: input.modelYear,
       mileage_km: input.mileageKm,
       mileage_recorded_at: input.mileageKm !== null ? today() : null,
@@ -385,6 +403,8 @@ export async function createOwnedVehicleAndGarageItem(input: CreateOwnedVehicleI
   });
 
   if (garageItemError) throw garageItemError;
+
+  await savePrivateIdentifiers(supabase, vehicleId, input.vin, input.chassisNumber, false);
 
   return vehicleId;
 }

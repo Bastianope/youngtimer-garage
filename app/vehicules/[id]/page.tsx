@@ -21,6 +21,8 @@ import { VehiclePhotoUpload } from "@/components/vehicles/VehiclePhotoUpload";
 import { VehicleSaleSection } from "@/components/vehicles/vehicle-sale-section";
 import { EstimatorSection } from "@/components/models/estimator-section";
 import { VehiclePartsSection } from "@/components/vehicles/vehicle-parts-section";
+import { VehiclePrivateCard } from "@/components/vehicles/vehicle-private-card";
+import { EMPTY_PRIVATE_DETAILS, getVehiclePrivateDetails } from "@/lib/queries/vehicle-private-details";
 import { getModelPartLinks } from "@/lib/queries/part-links";
 import {
   getIntervalOverrides,
@@ -115,11 +117,12 @@ export default async function VehiculePage({
 
   const isOwner = ownerVehicle !== null;
 
-  const [photos, maintenance, events, ownerships] = await Promise.all([
+  const [photos, maintenance, events, ownerships, privateDetails] = await Promise.all([
     getVehiclePhotos(vehicle.id),
     getMaintenanceRecords(vehicle.id),
     getVehicleEvents(vehicle.id),
     isOwner ? getVehicleOwnerships(vehicle.id) : Promise.resolve([]),
+    isOwner ? getVehiclePrivateDetails(vehicle.id) : Promise.resolve(EMPTY_PRIVATE_DETAILS),
   ]);
 
   const [itemTypes, itemCodes, overrides, reminders, documents] = await Promise.all([
@@ -263,6 +266,8 @@ export default async function VehiculePage({
         )}
       </dl>
 
+      {isOwner && <VehiclePrivateCard vehicleId={vehicle.id} details={privateDetails} />}
+
       {(vehicle.description || vehicle.options) && (
         <section className="mt-6">
           <h2 className="text-sm font-medium text-neutral-700">Description et options</h2>
@@ -294,6 +299,8 @@ export default async function VehiculePage({
           modelSlug={vehicle.slugModel}
           partsSearchUrl={vehicle.partsSearchUrl}
           partLinks={await getModelPartLinks(vehicle.carModelId)}
+          tireSizeFront={privateDetails.tireSizeFront}
+          tireSizeRear={privateDetails.tireSizeRear}
         />
       )}
 

@@ -31,9 +31,11 @@ import { nissan300zxZ32 } from "@/lib/dossiers/content/nissan-300zx-z32";
 import { carplayYoungtimer } from "@/lib/dossiers/content/carplay-youngtimer";
 import { pneusYoungtimer } from "@/lib/dossiers/content/pneus-youngtimer";
 import { calendrierRallyes2027 } from "@/lib/dossiers/content/calendrier-rallyes-2027";
+import { weekEndRetromobile2027 } from "@/lib/dossiers/content/week-end-retromobile-2027";
 
 // Ordre d'affichage : le plus récent d'abord
 const DOSSIERS: Dossier[] = [
+  weekEndRetromobile2027,
   calendrierRallyes2027,
   pneusYoungtimer,
   vwSciroccoCorrado,

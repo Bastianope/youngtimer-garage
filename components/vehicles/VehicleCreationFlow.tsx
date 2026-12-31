@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PendingSubmitButton } from "@/components/ui/pending-submit-button";
 import { VehicleGenerationSearchForm } from "@/components/vehicles/VehicleGenerationSearchForm";
 import { createVehicleAction, getVersionsAction } from "@/app/vehicules/ajouter/actions";
 import type { VehicleGenerationSearchResult, VehicleVersionOption } from "@/lib/queries/vehicles";
@@ -91,9 +92,9 @@ export function VehicleCreationFlow() {
         </select>
       </label>
 
-      <button type="submit" className="w-full rounded-md bg-neutral-900 px-4 py-2 text-white">
+      <PendingSubmitButton className="w-full rounded-md bg-neutral-900 px-4 py-2 text-white">
         Créer le véhicule
-      </button>
+      </PendingSubmitButton>
     </form>
   );
 }

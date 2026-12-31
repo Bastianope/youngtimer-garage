@@ -8,13 +8,15 @@ import type {
   VehicleVersionOption,
   VehicleWithModel,
 } from "@/lib/queries/vehicles";
+import type { VehiclePrivateDetails } from "@/lib/queries/vehicle-private-details";
 
 type Props = {
   vehicle: VehicleWithModel;
+  privateDetails?: VehiclePrivateDetails;
   updateAction: (formData: FormData) => Promise<void>;
 };
 
-export function VehicleEditForm({ vehicle, updateAction }: Props) {
+export function VehicleEditForm({ vehicle, privateDetails, updateAction }: Props) {
   const [generation, setGeneration] = useState({
     generationId: vehicle.generationId,
     generationName: vehicle.generationName,
@@ -117,6 +119,45 @@ export function VehicleEditForm({ vehicle, updateAction }: Props) {
         <span className="mb-1 block text-sm font-medium">Description et options (optionnel)</span>
         <textarea name="description" defaultValue={vehicle.description ?? ""} rows={4} className="w-full rounded-md border border-neutral-300 px-3 py-2" />
       </label>
+
+      <fieldset className="space-y-4 rounded-md border border-neutral-200 p-3">
+        <legend className="px-1 text-sm font-medium">Infos privées</legend>
+        <p className="text-xs text-neutral-500">
+          Visibles par toi seul, même si le véhicule est public ou en vente.
+        </p>
+
+        <label className="block">
+          <span className="mb-1 block text-sm font-medium">Plaque d&apos;immatriculation</span>
+          <input type="text" name="licensePlate" defaultValue={privateDetails?.licensePlate ?? ""} placeholder="AB-123-CD" autoComplete="off" className="w-full rounded-md border border-neutral-300 px-3 py-2" />
+        </label>
+
+        <div className="grid grid-cols-2 gap-3">
+          <label className="block">
+            <span className="mb-1 block text-sm font-medium">Pneus avant</span>
+            <input type="text" name="tireSizeFront" defaultValue={privateDetails?.tireSizeFront ?? ""} placeholder="205/55 R16 91V" className="w-full rounded-md border border-neutral-300 px-3 py-2" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-sm font-medium">Pneus arrière</span>
+            <input type="text" name="tireSizeRear" defaultValue={privateDetails?.tireSizeRear ?? ""} placeholder="Idem si vide" className="w-full rounded-md border border-neutral-300 px-3 py-2" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-sm font-medium">Pression avant (bar)</span>
+            <input type="text" inputMode="decimal" name="tirePressureFront" defaultValue={privateDetails?.tirePressureFront ?? ""} placeholder="2,3" className="w-full rounded-md border border-neutral-300 px-3 py-2" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-sm font-medium">Pression arrière (bar)</span>
+            <input type="text" inputMode="decimal" name="tirePressureRear" defaultValue={privateDetails?.tirePressureRear ?? ""} placeholder="2,1" className="w-full rounded-md border border-neutral-300 px-3 py-2" />
+          </label>
+        </div>
+        <p className="text-xs text-neutral-500">
+          La dimension est écrite sur le flanc du pneu, et les pressions sur l&apos;étiquette de la portière ou de la trappe à carburant.
+        </p>
+
+        <label className="block">
+          <span className="mb-1 block text-sm font-medium">Huile moteur</span>
+          <input type="text" name="engineOil" defaultValue={privateDetails?.engineOil ?? ""} placeholder="5W-30, norme constructeur…" className="w-full rounded-md border border-neutral-300 px-3 py-2" />
+        </label>
+      </fieldset>
 
       <label className="block">
         <span className="mb-1 block text-sm font-medium">Visibilité</span>

@@ -11,6 +11,8 @@ type Props = {
   modelSlug: string;
   partsSearchUrl: string | null;
   partLinks?: PartLink[];
+  tireSizeFront?: string | null;
+  tireSizeRear?: string | null;
 };
 
 function hostName(url: string) {
@@ -22,7 +24,11 @@ function hostName(url: string) {
 }
 
 // Raccourcis vers les pièces de la voiture : recherche externe du bon modèle et petites annonces du site
-export function VehiclePartsSection({ makeName, modelName, modelLabel, makeSlug, modelSlug, partsSearchUrl, partLinks = [] }: Props) {
+export function VehiclePartsSection({ makeName, modelName, modelLabel, makeSlug, modelSlug, partsSearchUrl, partLinks = [], tireSizeFront = null, tireSizeRear = null }: Props) {
+  const tireSizes =
+    tireSizeFront && tireSizeRear && tireSizeRear !== tireSizeFront
+      ? `avant ${tireSizeFront}, arrière ${tireSizeRear}`
+      : tireSizeFront ?? tireSizeRear;
   return (
     <section id="pieces" className="mt-8 scroll-mt-20 rounded-md border border-neutral-200 p-4">
       <h2 className="text-lg font-semibold">Pièces pour ta {modelLabel}</h2>
@@ -63,6 +69,11 @@ export function VehiclePartsSection({ makeName, modelName, modelLabel, makeSlug,
           Bien choisir ses pneus
         </Link>
       </div>
+      {tireSizes && (
+        <p className="mt-1 text-xs text-neutral-700">
+          Tes dimensions : <span className="font-medium">{tireSizes}</span>
+        </p>
+      )}
       <p className="mt-1 text-xs text-neutral-500">
         Lien affilié : Youngtimer Garage touche une commission si tu achètes, sans surcoût pour toi.
       </p>
